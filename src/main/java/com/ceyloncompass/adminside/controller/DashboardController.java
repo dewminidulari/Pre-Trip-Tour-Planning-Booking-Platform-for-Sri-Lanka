@@ -1,0 +1,20 @@
+package com.ceyloncompass.adminside.controller;
+
+import com.ceyloncompass.adminside.dto.common.ApiResponse;
+import com.ceyloncompass.adminside.dto.dashboard.DashboardSummaryDto;
+import com.ceyloncompass.adminside.service.DashboardService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/admin/dashboard")
+@RequiredArgsConstructor
+public class DashboardController {
+    private final DashboardService dashboardService;
+
+    @GetMapping("/summary")
+    public ApiResponse<DashboardSummaryDto> summary() {
+        return ApiResponse.ok("Dashboard summary loaded", dashboardService.getSummary());
+    }
+}
+
