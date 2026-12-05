@@ -1,4 +1,4 @@
-package com.ceyloncompass.adminside.service;
+package com.ceyloncompass.adminside.client;
 
 import com.ceyloncompass.adminside.Exception.ServiceUnavailableException;
 import org.springframework.beans.factory.annotation.Qualifier;

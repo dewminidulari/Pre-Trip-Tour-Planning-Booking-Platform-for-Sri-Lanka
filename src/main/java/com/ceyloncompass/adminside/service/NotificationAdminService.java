@@ -1,6 +1,6 @@
 package com.ceyloncompass.adminside.service;
 
-import com.ceyloncompass.adminside.service.NotificationServiceClient;
+import com.ceyloncompass.adminside.client.NotificationServiceClient;
 import com.ceyloncompass.adminside.enums.AuditAction;
 import com.ceyloncompass.adminside.enums.NotificationType;
 import com.ceyloncompass.adminside.model.AdminNotification;

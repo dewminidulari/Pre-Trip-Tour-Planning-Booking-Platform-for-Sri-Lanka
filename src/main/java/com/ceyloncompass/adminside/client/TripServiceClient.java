@@ -1,4 +1,4 @@
-package com.ceyloncompass.adminside.service;
+package com.ceyloncompass.adminside.client;
 
 import com.ceyloncompass.adminside.Exception.ServiceUnavailableException;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -6,23 +6,22 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 @Component
-public class NotificationServiceClient {
+public class TripServiceClient {
 
     private final RestClient client;
 
-    public NotificationServiceClient(@Qualifier("notificationRestClient") RestClient client) {
+    public TripServiceClient(@Qualifier("tripRestClient") RestClient client) {
         this.client = client;
     }
 
-    public void broadcastAlert(String title, String message) {
+    public String fetchTrips(int page, int size) {
         try {
-            client.post()
-                    .uri("/api/v1/notifications/broadcast")
-                    .body(new BroadcastPayload(title, message))
+            return client.get()
+                    .uri("/api/v1/trips?page={page}&size={size}", page, size)
                     .retrieve()
-                    .toBodilessEntity();
+                    .body(String.class);
         } catch (Exception ex) {
-            throw new ServiceUnavailableException("Notification service unavailable", ex);
+            throw new ServiceUnavailableException("Trip service unavailable", ex);
         }
     }
 
@@ -34,6 +33,4 @@ public class NotificationServiceClient {
             return false;
         }
     }
-
-    public record BroadcastPayload(String title, String message) {}
 }

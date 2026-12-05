@@ -1,7 +1,7 @@
 package com.ceyloncompass.adminside.service;
 
 
-import com.ceyloncompass.adminside.service.PaymentServiceClient;
+import com.ceyloncompass.adminside.client.PaymentServiceClient;
 import com.ceyloncompass.adminside.enums.AuditAction;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

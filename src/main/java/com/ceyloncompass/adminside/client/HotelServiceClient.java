@@ -1,4 +1,5 @@
-package com.ceyloncompass.adminside.service;
+package com.ceyloncompass.adminside.client;
+
 
 import com.ceyloncompass.adminside.Exception.ServiceUnavailableException;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -6,22 +7,22 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 @Component
-public class BookingServiceClient {
+public class HotelServiceClient {
 
     private final RestClient client;
 
-    public BookingServiceClient(@Qualifier("bookingRestClient") RestClient client) {
+    public HotelServiceClient(@Qualifier("hotelRestClient") RestClient client) {
         this.client = client;
     }
 
-    public String fetchBookings(int page, int size) {
+    public String fetchHotels(int page, int size) {
         try {
             return client.get()
-                    .uri("/api/v1/bookings?page={page}&size={size}", page, size)
+                    .uri("/api/v1/hotels?page={page}&size={size}", page, size)
                     .retrieve()
                     .body(String.class);
         } catch (Exception ex) {
-            throw new ServiceUnavailableException("Booking service unavailable", ex);
+            throw new ServiceUnavailableException("Hotel service unavailable", ex);
         }
     }
 

@@ -1,7 +1,7 @@
 package com.ceyloncompass.adminside.service;
 
 
-import com.ceyloncompass.adminside.service.BookingServiceClient;
+import com.ceyloncompass.adminside.client.BookingServiceClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package com.ceyloncompass.adminside.service;
+package com.ceyloncompass.adminside.client;
 
 import com.ceyloncompass.adminside.Exception.ServiceUnavailableException;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -6,33 +6,33 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 @Component
-public class AuthServiceClient {
+public class PaymentServiceClient {
 
     private final RestClient client;
 
-    public AuthServiceClient(@Qualifier("authRestClient") RestClient client) {
+    public PaymentServiceClient(@Qualifier("paymentRestClient") RestClient client) {
         this.client = client;
     }
 
-    public String fetchUsers(int page, int size) {
+    public String fetchPayments(int page, int size) {
         try {
             return client.get()
-                    .uri("/api/v1/users?page={page}&size={size}", page, size)
+                    .uri("/api/v1/payments?page={page}&size={size}", page, size)
                     .retrieve()
                     .body(String.class);
         } catch (Exception ex) {
-            throw new ServiceUnavailableException("Auth service unavailable", ex);
+            throw new ServiceUnavailableException("Payment service unavailable", ex);
         }
     }
 
-    public void setUserSuspension(String userId, boolean suspended) {
+    public void refundPayment(String paymentId) {
         try {
-            client.patch()
-                    .uri("/api/v1/users/{userId}/suspension?suspended={suspended}", userId, suspended)
+            client.post()
+                    .uri("/api/v1/payments/{paymentId}/refund", paymentId)
                     .retrieve()
                     .toBodilessEntity();
         } catch (Exception ex) {
-            throw new ServiceUnavailableException("Auth service unavailable", ex);
+            throw new ServiceUnavailableException("Payment service unavailable", ex);
         }
     }
 

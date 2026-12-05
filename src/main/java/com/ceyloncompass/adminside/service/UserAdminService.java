@@ -1,6 +1,6 @@
 package com.ceyloncompass.adminside.service;
 
-import com.ceyloncompass.adminside.service.AuthServiceClient;
+import com.ceyloncompass.adminside.client.AuthServiceClient;
 import com.ceyloncompass.adminside.enums.AuditAction;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

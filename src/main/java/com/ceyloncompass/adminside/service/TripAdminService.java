@@ -1,6 +1,6 @@
 package com.ceyloncompass.adminside.service;
 
-import com.ceyloncompass.adminside.service.TripServiceClient;
+import com.ceyloncompass.adminside.client.TripServiceClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
