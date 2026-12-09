@@ -1,6 +1,5 @@
 package com.ceyloncompass.adminside.service;
 
-
 import com.ceyloncompass.adminside.enums.AuditAction;
 import com.ceyloncompass.adminside.model.AuditLog;
 import com.ceyloncompass.adminside.repository.AuditLogRepository;
@@ -8,6 +7,7 @@ import com.ceyloncompass.adminside.security.AdminAuthorizationService;
 import com.ceyloncompass.adminside.utils.PaginationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -19,8 +19,12 @@ public class AuditLogService {
     private final AdminAuthorizationService authService;
 
     public void record(AuditAction action, String resourceType, String resourceId, String details) {
+        recordForActor(authService.currentActor(), action, resourceType, resourceId, details);
+    }
+
+    public void recordForActor(String actorEmail, AuditAction action, String resourceType, String resourceId, String details) {
         AuditLog log = new AuditLog();
-        log.setActorEmail(authService.currentActor());
+        log.setActorEmail(actorEmail);
         log.setAction(action);
         log.setResourceType(resourceType);
         log.setResourceId(resourceId);
@@ -28,7 +32,11 @@ public class AuditLogService {
         auditLogRepository.save(log);
     }
 
-    public Page<AuditLog> findAll(int page, int size) {
-        return auditLogRepository.findAll(PaginationUtils.of(page, size, "createdAt", Sort.Direction.DESC));
+    public Page<AuditLog> findAll(int page, int size, AuditAction action) {
+        Pageable pageable = PaginationUtils.of(page, size, "createdAt", Sort.Direction.DESC);
+        if (action != null) {
+            return auditLogRepository.findByAction(action, pageable);
+        }
+        return auditLogRepository.findAll(pageable);
     }
 }

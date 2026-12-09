@@ -1,7 +1,7 @@
 package com.ceyloncompass.adminside.model;
 
-
 import com.ceyloncompass.adminside.enums.EmployeeType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
@@ -21,6 +21,10 @@ public class AdminProfile {
     private String email;
 
     private String fullName;
+
+    @JsonIgnore
+    private String passwordHash;
+
     private EmployeeType employeeType;
     private boolean active = true;
 

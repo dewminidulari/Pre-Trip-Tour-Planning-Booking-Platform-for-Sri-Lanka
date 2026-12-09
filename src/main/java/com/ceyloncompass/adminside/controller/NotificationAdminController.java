@@ -7,12 +7,14 @@ import com.ceyloncompass.adminside.security.AdminAuthorizationService;
 import com.ceyloncompass.adminside.service.NotificationAdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/admin/notifications")
 @RequiredArgsConstructor
 public class NotificationAdminController {
+
     private final NotificationAdminService notificationAdminService;
     private final AdminAuthorizationService authService;
 
@@ -24,8 +26,16 @@ public class NotificationAdminController {
 
     @PostMapping("/broadcast")
     public ApiResponse<AdminNotification> broadcast(
-            @RequestParam NotificationType type, @RequestParam String title, @RequestParam String message) {
+            @RequestParam NotificationType type,
+            @RequestParam String title,
+            @RequestParam String message) {
         authService.verifyModule("NOTIFICATIONS");
         return ApiResponse.ok("Alert broadcast sent", notificationAdminService.createAndBroadcast(type, title, message));
+    }
+
+    @PatchMapping("/{id}/read")
+    public ApiResponse<AdminNotification> markRead(@PathVariable String id) {
+        authService.verifyModule("NOTIFICATIONS");
+        return ApiResponse.ok("Notification marked as read", notificationAdminService.markAsRead(id));
     }
 }

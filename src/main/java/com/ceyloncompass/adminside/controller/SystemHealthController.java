@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/v1/admin/system-health")
 @RequiredArgsConstructor
@@ -17,10 +19,8 @@ public class SystemHealthController {
     private final AdminAuthorizationService authService;
 
     @GetMapping
-    public ApiResponse health() {
+    public ApiResponse<Map<String, Boolean>> health() {
         authService.verifyModule("HEALTH");
-        return ApiResponse.ok("Downstream health checked", systemHealthService.checkAllServices());
+        return ApiResponse.ok("Cluster database health checked", systemHealthService.checkAllServices());
     }
 }
-
-
